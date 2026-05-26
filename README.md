@@ -7,6 +7,9 @@ When a client initiates a notification, a POST request hits our notification ser
 This system supports push, SMS, and email delivery for 1M+ users. It guarantees no duplicate sends, no missed sends, and graceful degradation when third-party providers fail.
 
 ---
+## Architecture Diagram
+
+![Notification System Flow](/Untitled-2026-05-26-1829.png)
 
 ## 1. Ingestion
 
@@ -98,9 +101,3 @@ Read by: dispatch worker (idempotency check)
 For any notification with an uncertain outcome — like a provider timeout — the user sees `pending`, not `failed`. Once the webhook resolves it or the retry succeeds, they are notified of the final status.
 
 ---
-
-## Architecture Diagram
-
-![Notification System Flow](https://i.imgur.com/placeholder.png)
-
-*(See attached diagram)*
